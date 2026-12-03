@@ -32,6 +32,8 @@
 - (void)unsetCustomUserId:(CDVInvokedUrlCommand*)command;
 - (void)pluginInitialize;
 - (void)handlePushNotification:(CDVInvokedUrlCommand*)command;
+- (void)setCollectIpv6Address:(CDVInvokedUrlCommand*)command;
 + (void)startSessionWithUserActivity:(NSUserActivity*)userActivity NS_SWIFT_NAME(startSessionWithUserActivity(_:));
++ (void)startSessionWithOpenUrl:(NSURL*)url NS_SWIFT_NAME(startSessionWithOpenUrl(_:));
 
 @end

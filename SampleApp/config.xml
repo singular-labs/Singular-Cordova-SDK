@@ -28,6 +28,8 @@
         </custom-config-file>
     </platform>
     <platform name="ios">
+        <!-- Singular iOS SDK 12.15.0+ (via SPM) requires iOS 15. -->
+        <preference name="deployment-target" value="15.0" />
         <hook type="before_build" src="scripts/updateAppDelegate.sh" />
         <hook type="after_platform_add" src="scripts/updateAppDelegate.sh" />
         <hook type="after_prepare" src="scripts/updateAppDelegate.sh" />

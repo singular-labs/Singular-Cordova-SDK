@@ -20,6 +20,7 @@ function SingularConfig(apikey, secret) {
         this.limitAdvertisingIdentifiers = false;
         this.brandedDomains = [];
         this.enableOdmWithTimeoutInterval = -1;
+        this.collectIpv6Address = true;
     }
 
 SingularConfig.prototype.withSessionTimeoutInSec = function(sessionTimeout) {
@@ -136,6 +137,11 @@ SingularConfig.prototype.withBrandedDomains = function (brandedDomains) {
 
 SingularConfig.prototype.withEnableOdmWithTimeoutInterval = function (enableOdmWithTimeoutInterval) {
     this.enableOdmWithTimeoutInterval = enableOdmWithTimeoutInterval;
+    return this;
+}
+
+SingularConfig.prototype.withCollectIpv6Address = function (collectIpv6Address) {
+    this.collectIpv6Address = collectIpv6Address;
     return this;
 }
 

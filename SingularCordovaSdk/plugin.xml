@@ -1,4 +1,4 @@
-<plugin id="singular_cordova_sdk" version="1.9.0"
+<plugin id="singular_cordova_sdk" version="1.10.0"
 	xmlns="http://apache.org/cordova/ns/plugins/1.0"
 	xmlns:android="http://schemas.android.com/apk/res/android">
 	<name>SingularCordovaSdk</name>
@@ -20,23 +20,18 @@
 	<js-module name="Attributes" src="www/Attributes.js">
 		<clobbers target="cordova.plugins.SingularCordovaSdk.Attributes" />
 	</js-module>
-	<platform name="ios">
-        <podspec>
-            <config>
-                <source url="https://github.com/CocoaPods/Specs.git"/>
-            </config>
-            <pods use-frameworks="true">
-                <pod name="Singular-SDK" spec="~> 12.14.0" />
-            </pods>
-        </podspec>
+	<engines>
+		<!-- iOS is delivered via Swift Package Manager only, which requires cordova-ios 8+. -->
+		<engine name="cordova-ios" version=">=8.0.0" />
+	</engines>
+	<!-- package="swift": the native iOS code and the Singular iOS SDK are built from Package.swift. -->
+	<platform name="ios" package="swift">
 		<config-file parent="/*" target="config.xml">
 			<feature name="SingularCordovaSdk">
 				<param name="ios-package" value="SingularCordovaSdk" />
 				<param name="onload" value="true" />
 			</feature>
 		</config-file>
-		<header-file src="src/ios/SingularCordovaSdk.h" type="BridgingHeader" />
-		<source-file src="src/ios/SingularCordovaSdk.m" />
 	</platform>
 	<platform name="android">
         <framework custom="true" src="src/android/singular_cordova_sdk.gradle" type="gradleReference" />

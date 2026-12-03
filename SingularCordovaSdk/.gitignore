@@ -1,0 +1,4 @@
+# Swift Package Manager artifacts (also excluded from the npm package)
+.build/
+.swiftpm/
+Package.resolved

@@ -1,5 +1,5 @@
 var exec = require('cordova/exec');
-const PLUGIN_VERSION = "1.9.0"
+const PLUGIN_VERSION = "1.10.0"
 const ADMON_REVENUE_EVENT_NAME = '__ADMON_USER_LEVEL_REVENUE__';
 
 module.exports.init = function(singularConfig) {
@@ -214,4 +214,8 @@ module.exports.handlePushNotification = function(pushNotificationPayload) {
 
 module.exports.setLimitAdvertisingIdentifiers = function(enabled) {
     exec(function(){}, function(){}, 'SingularCordovaSdk', 'setLimitAdvertisingIdentifiers', [enabled]);
+}
+
+module.exports.setCollectIpv6Address = function(collectIpv6Address) {
+    exec(function(){}, function(){}, 'SingularCordovaSdk', 'setCollectIpv6Address', [collectIpv6Address]);
 }

@@ -242,6 +242,12 @@ public class SingularCordovaSdk extends CordovaPlugin {
             return true;
         }
 
+        if (action.equals("setCollectIpv6Address")) {
+            boolean value = args.getBoolean(0);
+            this.setCollectIpv6Address(value, callbackContext);
+            return true;
+        }
+
         return false;
     }
 
@@ -393,6 +399,8 @@ public class SingularCordovaSdk extends CordovaPlugin {
         if (limitAdvertisingIdentifiers) {
             config.withLimitAdvertisingIdentifiers();
         }
+
+        config.withCollectIpv6Address(configJson.optBoolean("collectIpv6Address", true));
 
         int logLevel = configJson.optInt("logLevel", -1);
         if (logLevel >= 0) {
@@ -632,6 +640,19 @@ public class SingularCordovaSdk extends CordovaPlugin {
 
     private void setLimitAdvertisingIdentifiers(boolean limitAdvertisingIdentifiers, CallbackContext callbackContext) {
         Singular.setLimitAdvertisingIdentifiers(limitAdvertisingIdentifiers);
+        // Keep the runtime value on the config handleNewIntent passes to Singular.init.
+        if (config != null) {
+            config.limitAdvertisingIdentifiers = limitAdvertisingIdentifiers;
+        }
+        callbackContext.success("ok");
+    }
+
+    private void setCollectIpv6Address(boolean collectIpv6Address, CallbackContext callbackContext) {
+        Singular.setCollectIpv6Address(collectIpv6Address);
+        // Keep the runtime value on the config handleNewIntent passes to Singular.init.
+        if (config != null) {
+            config.withCollectIpv6Address(collectIpv6Address);
+        }
         callbackContext.success("ok");
     }
 
